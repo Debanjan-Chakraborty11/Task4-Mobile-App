@@ -1,0 +1,116 @@
+/* --- Global Styles --- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+}
+
+/* --- Layout for Desktop (Default) --- */
+.header {
+    background: #333;
+    color: white;
+    padding: 1em;
+    text-align: center;
+}
+
+.navbar {
+    background: #444;
+    padding: 0.5em 0;
+    text-align: center;
+}
+
+.navbar a {
+    color: white;
+    padding: 14px 20px;
+    text-decoration: none;
+    display: inline-block; /* Make nav items inline for desktop */
+}
+
+/* Main content and sidebar container */
+.main-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+    display: flex; /* Flexbox for desktop layout */
+    gap: 20px;
+}
+
+.content {
+    flex: 3; /* Content takes up more space */
+    background: white;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar {
+    flex: 1; /* Sidebar takes up less space */
+    background: #ddd;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.responsive-image {
+    /* Ensure images scale within their containers (Hint 8) */
+    max-width: 100%; 
+    height: auto;
+    display: block;
+    margin-top: 10px;
+}
+
+.footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 1em;
+    position: fixed; /* Example fixed element (will need fixing on mobile) */
+    bottom: 0;
+    width: 100%;
+}
+
+
+/* ----------------------------------------------------------------- */
+/* Mobile-Friendly Adjustments using CSS Media Query (Hint 3 & 4)    */
+/* Targets screen widths UP TO 768px (tablets and phones)            */
+/* ----------------------------------------------------------------- */
+@media (max-width: 768px) {
+    /* 1. Adjust Layout: Stack columns vertically (Hint 4) */
+    .main-container {
+        flex-direction: column; /* Stacks children vertically */
+        margin-top: 5px;
+    }
+
+    /* 2. Make nav menu stack vertically (Hint 5) */
+    .navbar a {
+        display: block; /* Each link takes full width */
+        text-align: left;
+        padding: 10px 20px;
+        border-bottom: 1px solid #555;
+    }
+    
+    /* 3. Reduce font sizes (Hint 4) */
+    h1 {
+        font-size: 1.8em; 
+    }
+    .content, .sidebar {
+        padding: 15px;
+    }
+
+    /* 4. Fix overflow/scrolling issues (Hint 7 - e.g., fixed elements) */
+    .footer {
+        position: static; /* Change fixed footer to static on mobile */
+        width: auto;
+    }
+
+    /* 5. General padding/margin reduction for small screens */
+    .main-container {
+        padding: 0 10px;
+    }
+}
+
+/* Optional: Even smaller screen adjustments (e.g., phones) */
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.5em;
+    }
+}
